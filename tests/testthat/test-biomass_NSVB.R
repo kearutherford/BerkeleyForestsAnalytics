@@ -39,25 +39,31 @@ test_that("by_tree dataframes have expected column names", {
                c("division", "province", "site", "plot", "exp_factor", "status", "decay_class", "species", "dbh_cm", "ht1_m", "ht2_m", "crown_ratio",
                  "top", "cull", "total_wood_kg", "total_bark_kg", "total_branch_kg", "total_ag_kg", "merch_wood_kg", "merch_bark_kg", "merch_total_kg",
                  "merch_top_kg", "stump_wood_kg", "stump_bark_kg", "stump_total_kg", "foliage_kg", "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c",
-                 "merch_wood_c", "merch_bark_c", "merch_total_c", "merch_top_c", "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio", "extra1", "extra2"))
+                 "merch_wood_c", "merch_bark_c", "merch_total_c", "merch_top_c", "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio",
+                 "total_wood_gross_m3", "total_bark_gross_m3", "merch_wood_gross_m3", "merch_bark_gross_m3",
+                 "extra1", "extra2"))
 
   expect_named(BiomassNSVB(data = nsvb_gm, input_units = "metric", output_units = "imperial", results = "by_tree")$dataframe,
                c("division", "province", "site", "plot", "exp_factor", "status", "decay_class", "species", "dbh_in", "ht1_ft", "ht2_ft", "crown_ratio", "top", "cull",
                  "total_wood_tons", "total_bark_tons", "total_branch_tons", "total_ag_tons", "merch_wood_tons", "merch_bark_tons", "merch_total_tons", "merch_top_tons",
                  "stump_wood_tons", "stump_bark_tons", "stump_total_tons", "foliage_tons", "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c", "merch_wood_c",
-                 "merch_bark_c", "merch_total_c", "merch_top_c", "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio", "extra1", "extra2"))
+                 "merch_bark_c", "merch_total_c", "merch_top_c", "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio",
+                 "total_wood_gross_ft3", "total_bark_gross_ft3", "merch_wood_gross_ft3", "merch_bark_gross_ft3",
+                 "extra1", "extra2"))
 
   expect_named(BiomassNSVB(data = nsvb_gi, input_units = "imperial", output_units = "metric", results = "by_tree")$dataframe,
                c("division", "province", "site", "plot", "exp_factor", "status", "decay_class", "species", "dbh_cm", "ht1_m", "ht2_m", "crown_ratio",
                  "top", "cull", "total_wood_kg", "total_bark_kg", "total_branch_kg", "total_ag_kg", "merch_wood_kg", "merch_bark_kg", "merch_total_kg",
                  "merch_top_kg", "stump_wood_kg", "stump_bark_kg", "stump_total_kg", "foliage_kg", "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c",
-                 "merch_wood_c", "merch_bark_c", "merch_total_c", "merch_top_c", "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio"))
+                 "merch_wood_c", "merch_bark_c", "merch_total_c", "merch_top_c", "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio",
+                 "total_wood_gross_m3", "total_bark_gross_m3", "merch_wood_gross_m3", "merch_bark_gross_m3"))
 
   expect_named(BiomassNSVB(data = nsvb_gi, input_units = "imperial", output_units = "imperial", results = "by_tree")$dataframe,
                c("division", "province", "site", "plot", "exp_factor", "status", "decay_class", "species", "dbh_in", "ht1_ft", "ht2_ft", "crown_ratio", "top", "cull",
                  "total_wood_tons", "total_bark_tons", "total_branch_tons", "total_ag_tons", "merch_wood_tons", "merch_bark_tons", "merch_total_tons", "merch_top_tons",
                  "stump_wood_tons", "stump_bark_tons", "stump_total_tons", "foliage_tons", "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c", "merch_wood_c",
-                 "merch_bark_c", "merch_total_c", "merch_top_c", "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio"))
+                 "merch_bark_c", "merch_total_c", "merch_top_c", "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio",
+                 "total_wood_gross_ft3", "total_bark_gross_ft3", "merch_wood_gross_ft3", "merch_bark_gross_ft3"))
 
 })
 
@@ -106,6 +112,10 @@ test_that("by_tree dataframes have expected column classes", {
   expect_equal(class(by_tree_check1$stump_total_c), "numeric")
   expect_equal(class(by_tree_check1$foliage_c), "numeric")
   expect_equal(class(by_tree_check1$calc_bio), "character")
+  expect_equal(class(by_tree_check1$total_wood_gross_ft3), "numeric")
+  expect_equal(class(by_tree_check1$total_bark_gross_ft3), "numeric")
+  expect_equal(class(by_tree_check1$merch_wood_gross_ft3), "numeric")
+  expect_equal(class(by_tree_check1$merch_bark_gross_ft3), "numeric")
 
   # Outputs are metric ---------------------------------------------------------
   by_tree_check2 <- BiomassNSVB(data = nsvb_gi, input_units = "imperial", output_units = "metric", results = "by_tree")$dataframe
@@ -149,6 +159,10 @@ test_that("by_tree dataframes have expected column classes", {
   expect_equal(class(by_tree_check2$stump_total_c), "numeric")
   expect_equal(class(by_tree_check2$foliage_c), "numeric")
   expect_equal(class(by_tree_check2$calc_bio), "character")
+  expect_equal(class(by_tree_check2$total_wood_gross_m3), "numeric")
+  expect_equal(class(by_tree_check2$total_bark_gross_m3), "numeric")
+  expect_equal(class(by_tree_check2$merch_wood_gross_m3), "numeric")
+  expect_equal(class(by_tree_check2$merch_bark_gross_m3), "numeric")
 
 })
 
@@ -158,7 +172,8 @@ test_that("NA biomass/carbon is as expected", {
   # small trees have NA merchantable biomass/carbon
   NA_check_small <- subset(BiomassNSVB(data = nsvb_gm, input_units = "metric", output_units = "metric", results = "by_tree")$dataframe, dbh_cm < 12.7,
                            select = c(merch_wood_kg, merch_bark_kg, merch_total_kg, merch_top_kg, stump_wood_kg, stump_bark_kg, stump_total_kg,
-                                      merch_wood_c, merch_bark_c, merch_total_c, merch_top_c, stump_wood_c, stump_bark_c, stump_total_c))
+                                      merch_wood_c, merch_bark_c, merch_total_c, merch_top_c, stump_wood_c, stump_bark_c, stump_total_c,
+                                      merch_wood_gross_m3, merch_bark_gross_m3))
   expect_true(all(is.na(NA_check_small)))
 
   # trees with NA status have NA estimates
@@ -261,13 +276,17 @@ test_that("by_sp_st dataframes have expected column names", {
                c("site", "plot", "species", "total_wood_L_t_ac", "total_wood_D_t_ac", "total_bark_L_t_ac", "total_bark_D_t_ac", "total_branch_L_t_ac", "total_branch_D_t_ac",
                  "total_ag_L_t_ac", "total_ag_D_t_ac", "merch_total_L_t_ac", "merch_total_D_t_ac", "merch_top_L_t_ac", "merch_top_D_t_ac", "stump_total_L_t_ac", "stump_total_D_t_ac",
                  "foliage_L_t_ac", "total_wood_L_c", "total_wood_D_c", "total_bark_L_c", "total_bark_D_c", "total_branch_L_c", "total_branch_D_c", "total_ag_L_c", "total_ag_D_c",
-                 "merch_total_L_c", "merch_total_D_c", "merch_top_L_c", "merch_top_D_c", "stump_total_L_c", "stump_total_D_c", "foliage_L_c"))
+                 "merch_total_L_c", "merch_total_D_c", "merch_top_L_c", "merch_top_D_c", "stump_total_L_c", "stump_total_D_c", "foliage_L_c",
+                 "total_wood_gross_L_ft3_ac", "total_wood_gross_D_ft3_ac", "total_bark_gross_L_ft3_ac", "total_bark_gross_D_ft3_ac",
+                 "merch_wood_gross_L_ft3_ac", "merch_wood_gross_D_ft3_ac", "merch_bark_gross_L_ft3_ac", "merch_bark_gross_D_ft3_ac"))
 
   expect_named(BiomassNSVB(data = nsvb_gi, input_units = "imperial", output_units = "metric", results = "by_sp_st")$dataframe,
                c("site", "plot", "species", "total_wood_L_Mg_ha", "total_wood_D_Mg_ha", "total_bark_L_Mg_ha", "total_bark_D_Mg_ha", "total_branch_L_Mg_ha", "total_branch_D_Mg_ha",
                  "total_ag_L_Mg_ha", "total_ag_D_Mg_ha", "merch_total_L_Mg_ha", "merch_total_D_Mg_ha", "merch_top_L_Mg_ha", "merch_top_D_Mg_ha", "stump_total_L_Mg_ha", "stump_total_D_Mg_ha",
                  "foliage_L_Mg_ha", "total_wood_L_c", "total_wood_D_c", "total_bark_L_c", "total_bark_D_c", "total_branch_L_c", "total_branch_D_c", "total_ag_L_c", "total_ag_D_c",
-                 "merch_total_L_c", "merch_total_D_c", "merch_top_L_c", "merch_top_D_c", "stump_total_L_c", "stump_total_D_c", "foliage_L_c"))
+                 "merch_total_L_c", "merch_total_D_c", "merch_top_L_c", "merch_top_D_c", "stump_total_L_c", "stump_total_D_c", "foliage_L_c",
+                 "total_wood_gross_L_m3_ha", "total_wood_gross_D_m3_ha", "total_bark_gross_L_m3_ha", "total_bark_gross_D_m3_ha",
+                 "merch_wood_gross_L_m3_ha", "merch_wood_gross_D_m3_ha", "merch_bark_gross_L_m3_ha", "merch_bark_gross_D_m3_ha"))
 
 })
 
@@ -310,6 +329,14 @@ test_that("by_sp_st dataframes have expected column classes", {
   expect_equal(class(by_sp_st_check1$merch_total_D_c), "numeric")
   expect_equal(class(by_sp_st_check1$merch_top_D_c), "numeric")
   expect_equal(class(by_sp_st_check1$stump_total_D_c), "numeric")
+  expect_equal(class(by_sp_st_check1$total_wood_gross_L_ft3_ac), "numeric")
+  expect_equal(class(by_sp_st_check1$total_wood_gross_D_ft3_ac), "numeric")
+  expect_equal(class(by_sp_st_check1$total_bark_gross_L_ft3_ac), "numeric")
+  expect_equal(class(by_sp_st_check1$total_bark_gross_D_ft3_ac), "numeric")
+  expect_equal(class(by_sp_st_check1$merch_wood_gross_L_ft3_ac), "numeric")
+  expect_equal(class(by_sp_st_check1$merch_wood_gross_D_ft3_ac), "numeric")
+  expect_equal(class(by_sp_st_check1$merch_bark_gross_L_ft3_ac), "numeric")
+  expect_equal(class(by_sp_st_check1$merch_bark_gross_D_ft3_ac), "numeric")
 
   # Outputs are metric ---------------------------------------------------------
   by_sp_st_check2 <- BiomassNSVB(data = nsvb_gi, input_units = "imperial", output_units = "metric", results = "by_sp_st")$dataframe
@@ -347,6 +374,14 @@ test_that("by_sp_st dataframes have expected column classes", {
   expect_equal(class(by_sp_st_check2$merch_total_D_c), "numeric")
   expect_equal(class(by_sp_st_check2$merch_top_D_c), "numeric")
   expect_equal(class(by_sp_st_check2$stump_total_D_c), "numeric")
+  expect_equal(class(by_sp_st_check2$total_wood_gross_L_m3_ha), "numeric")
+  expect_equal(class(by_sp_st_check2$total_wood_gross_D_m3_ha), "numeric")
+  expect_equal(class(by_sp_st_check2$total_bark_gross_L_m3_ha), "numeric")
+  expect_equal(class(by_sp_st_check2$total_bark_gross_D_m3_ha), "numeric")
+  expect_equal(class(by_sp_st_check2$merch_wood_gross_L_m3_ha), "numeric")
+  expect_equal(class(by_sp_st_check2$merch_wood_gross_D_m3_ha), "numeric")
+  expect_equal(class(by_sp_st_check2$merch_bark_gross_L_m3_ha), "numeric")
+  expect_equal(class(by_sp_st_check2$merch_bark_gross_D_m3_ha), "numeric")
 
 })
 
@@ -356,12 +391,14 @@ test_that("by_species dataframes have expected column names", {
   expect_named(BiomassNSVB(data = nsvb_gm, input_units = "metric", output_units = "imperial", results = "by_species")$dataframe,
                c("site", "plot", "species",
                  "total_wood_t_ac", "total_bark_t_ac", "total_branch_t_ac", "total_ag_t_ac", "merch_total_t_ac", "merch_top_t_ac", "stump_total_t_ac", "foliage_t_ac",
-                 "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c", "merch_total_c", "merch_top_c", "stump_total_c", "foliage_c"))
+                 "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c", "merch_total_c", "merch_top_c", "stump_total_c", "foliage_c",
+                 "total_wood_gross_ft3_ac", "total_bark_gross_ft3_ac", "merch_wood_gross_ft3_ac", "merch_bark_gross_ft3_ac"))
 
   expect_named(BiomassNSVB(data = nsvb_gi, input_units = "imperial", output_units = "metric", results = "by_species")$dataframe,
                c("site", "plot", "species",
                  "total_wood_Mg_ha", "total_bark_Mg_ha", "total_branch_Mg_ha", "total_ag_Mg_ha", "merch_total_Mg_ha", "merch_top_Mg_ha", "stump_total_Mg_ha", "foliage_Mg_ha",
-                 "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c", "merch_total_c", "merch_top_c", "stump_total_c", "foliage_c"))
+                 "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c", "merch_total_c", "merch_top_c", "stump_total_c", "foliage_c",
+                 "total_wood_gross_m3_ha", "total_bark_gross_m3_ha", "merch_wood_gross_m3_ha", "merch_bark_gross_m3_ha"))
 
 })
 
@@ -390,6 +427,10 @@ test_that("by_species dataframes have expected column classes", {
   expect_equal(class(by_sp_check1$merch_top_c), "numeric")
   expect_equal(class(by_sp_check1$stump_total_c), "numeric")
   expect_equal(class(by_sp_check1$foliage_c), "numeric")
+  expect_equal(class(by_sp_check1$total_wood_gross_ft3_ac), "numeric")
+  expect_equal(class(by_sp_check1$total_bark_gross_ft3_ac), "numeric")
+  expect_equal(class(by_sp_check1$merch_wood_gross_ft3_ac), "numeric")
+  expect_equal(class(by_sp_check1$merch_bark_gross_ft3_ac), "numeric")
 
   # Outputs are metric ---------------------------------------------------------
   by_sp_check2 <- BiomassNSVB(data = nsvb_gi, input_units = "imperial", output_units = "metric", results = "by_species")$dataframe
@@ -413,6 +454,10 @@ test_that("by_species dataframes have expected column classes", {
   expect_equal(class(by_sp_check2$merch_top_c), "numeric")
   expect_equal(class(by_sp_check2$stump_total_c), "numeric")
   expect_equal(class(by_sp_check2$foliage_c), "numeric")
+  expect_equal(class(by_sp_check2$total_wood_gross_m3_ha), "numeric")
+  expect_equal(class(by_sp_check2$total_bark_gross_m3_ha), "numeric")
+  expect_equal(class(by_sp_check2$merch_wood_gross_m3_ha), "numeric")
+  expect_equal(class(by_sp_check2$merch_bark_gross_m3_ha), "numeric")
 
 })
 
@@ -423,13 +468,17 @@ test_that("by_status dataframes have expected column names", {
                c("site", "plot", "total_wood_L_t_ac", "total_wood_D_t_ac", "total_bark_L_t_ac", "total_bark_D_t_ac", "total_branch_L_t_ac", "total_branch_D_t_ac",
                  "total_ag_L_t_ac", "total_ag_D_t_ac", "merch_total_L_t_ac", "merch_total_D_t_ac", "merch_top_L_t_ac", "merch_top_D_t_ac", "stump_total_L_t_ac",
                  "stump_total_D_t_ac", "foliage_L_t_ac", "total_wood_L_c", "total_wood_D_c", "total_bark_L_c", "total_bark_D_c", "total_branch_L_c", "total_branch_D_c",
-                 "total_ag_L_c", "total_ag_D_c", "merch_total_L_c", "merch_total_D_c", "merch_top_L_c", "merch_top_D_c", "stump_total_L_c", "stump_total_D_c", "foliage_L_c"))
+                 "total_ag_L_c", "total_ag_D_c", "merch_total_L_c", "merch_total_D_c", "merch_top_L_c", "merch_top_D_c", "stump_total_L_c", "stump_total_D_c", "foliage_L_c",
+                 "total_wood_gross_L_ft3_ac", "total_wood_gross_D_ft3_ac", "total_bark_gross_L_ft3_ac", "total_bark_gross_D_ft3_ac",
+                 "merch_wood_gross_L_ft3_ac", "merch_wood_gross_D_ft3_ac", "merch_bark_gross_L_ft3_ac", "merch_bark_gross_D_ft3_ac"))
 
   expect_named(BiomassNSVB(data = nsvb_gi, input_units = "imperial", output_units = "metric", results = "by_status")$dataframe,
                c("site", "plot", "total_wood_L_Mg_ha", "total_wood_D_Mg_ha", "total_bark_L_Mg_ha", "total_bark_D_Mg_ha", "total_branch_L_Mg_ha", "total_branch_D_Mg_ha",
                  "total_ag_L_Mg_ha", "total_ag_D_Mg_ha", "merch_total_L_Mg_ha", "merch_total_D_Mg_ha", "merch_top_L_Mg_ha", "merch_top_D_Mg_ha", "stump_total_L_Mg_ha",
                  "stump_total_D_Mg_ha", "foliage_L_Mg_ha", "total_wood_L_c", "total_wood_D_c", "total_bark_L_c", "total_bark_D_c", "total_branch_L_c", "total_branch_D_c",
-                 "total_ag_L_c", "total_ag_D_c", "merch_total_L_c", "merch_total_D_c", "merch_top_L_c", "merch_top_D_c", "stump_total_L_c", "stump_total_D_c", "foliage_L_c"))
+                 "total_ag_L_c", "total_ag_D_c", "merch_total_L_c", "merch_total_D_c", "merch_top_L_c", "merch_top_D_c", "stump_total_L_c", "stump_total_D_c", "foliage_L_c",
+                 "total_wood_gross_L_m3_ha", "total_wood_gross_D_m3_ha", "total_bark_gross_L_m3_ha", "total_bark_gross_D_m3_ha",
+                 "merch_wood_gross_L_m3_ha", "merch_wood_gross_D_m3_ha", "merch_bark_gross_L_m3_ha", "merch_bark_gross_D_m3_ha"))
 
 })
 
@@ -471,6 +520,14 @@ test_that("by_status dataframes have expected column classes", {
   expect_equal(class(by_st_check1$merch_total_D_c), "numeric")
   expect_equal(class(by_st_check1$merch_top_D_c), "numeric")
   expect_equal(class(by_st_check1$stump_total_D_c), "numeric")
+  expect_equal(class(by_st_check1$total_wood_gross_L_ft3_ac), "numeric")
+  expect_equal(class(by_st_check1$total_wood_gross_D_ft3_ac), "numeric")
+  expect_equal(class(by_st_check1$total_bark_gross_L_ft3_ac), "numeric")
+  expect_equal(class(by_st_check1$total_bark_gross_D_ft3_ac), "numeric")
+  expect_equal(class(by_st_check1$merch_wood_gross_L_ft3_ac), "numeric")
+  expect_equal(class(by_st_check1$merch_wood_gross_D_ft3_ac), "numeric")
+  expect_equal(class(by_st_check1$merch_bark_gross_L_ft3_ac), "numeric")
+  expect_equal(class(by_st_check1$merch_bark_gross_D_ft3_ac), "numeric")
 
   # Outputs are metric ---------------------------------------------------------
   by_st_check2 <- BiomassNSVB(data = nsvb_gi, input_units = "imperial", output_units = "metric", results = "by_status")$dataframe
@@ -507,6 +564,14 @@ test_that("by_status dataframes have expected column classes", {
   expect_equal(class(by_st_check2$merch_total_D_c), "numeric")
   expect_equal(class(by_st_check2$merch_top_D_c), "numeric")
   expect_equal(class(by_st_check2$stump_total_D_c), "numeric")
+  expect_equal(class(by_st_check2$total_wood_gross_L_m3_ha), "numeric")
+  expect_equal(class(by_st_check2$total_wood_gross_D_m3_ha), "numeric")
+  expect_equal(class(by_st_check2$total_bark_gross_L_m3_ha), "numeric")
+  expect_equal(class(by_st_check2$total_bark_gross_D_m3_ha), "numeric")
+  expect_equal(class(by_st_check2$merch_wood_gross_L_m3_ha), "numeric")
+  expect_equal(class(by_st_check2$merch_wood_gross_D_m3_ha), "numeric")
+  expect_equal(class(by_st_check2$merch_bark_gross_L_m3_ha), "numeric")
+  expect_equal(class(by_st_check2$merch_bark_gross_D_m3_ha), "numeric")
 
 })
 
@@ -515,11 +580,13 @@ test_that("by_plot dataframes have expected column names", {
 
   expect_named(BiomassNSVB(data = nsvb_gm, input_units = "metric", output_units = "imperial", results = "by_plot")$dataframe,
                c("site", "plot", "total_wood_t_ac", "total_bark_t_ac", "total_branch_t_ac", "total_ag_t_ac", "merch_total_t_ac", "merch_top_t_ac", "stump_total_t_ac",
-                 "foliage_t_ac", "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c", "merch_total_c", "merch_top_c", "stump_total_c", "foliage_c"))
+                 "foliage_t_ac", "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c", "merch_total_c", "merch_top_c", "stump_total_c", "foliage_c",
+                 "total_wood_gross_ft3_ac", "total_bark_gross_ft3_ac", "merch_wood_gross_ft3_ac", "merch_bark_gross_ft3_ac"))
 
   expect_named(BiomassNSVB(data = nsvb_gi, input_units = "imperial", output_units = "metric", results = "by_plot")$dataframe,
                c("site", "plot", "total_wood_Mg_ha", "total_bark_Mg_ha","total_branch_Mg_ha", "total_ag_Mg_ha", "merch_total_Mg_ha", "merch_top_Mg_ha",  "stump_total_Mg_ha",
-                 "foliage_Mg_ha", "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c", "merch_total_c", "merch_top_c", "stump_total_c", "foliage_c"))
+                 "foliage_Mg_ha", "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c", "merch_total_c", "merch_top_c", "stump_total_c", "foliage_c",
+                 "total_wood_gross_m3_ha", "total_bark_gross_m3_ha", "merch_wood_gross_m3_ha", "merch_bark_gross_m3_ha"))
 
 })
 
@@ -547,6 +614,10 @@ test_that("by_plot dataframes have expected column classes", {
   expect_equal(class(by_plot_check1$merch_top_c), "numeric")
   expect_equal(class(by_plot_check1$stump_total_c), "numeric")
   expect_equal(class(by_plot_check1$foliage_c), "numeric")
+  expect_equal(class(by_plot_check1$total_wood_gross_ft3_ac), "numeric")
+  expect_equal(class(by_plot_check1$total_bark_gross_ft3_ac), "numeric")
+  expect_equal(class(by_plot_check1$merch_wood_gross_ft3_ac), "numeric")
+  expect_equal(class(by_plot_check1$merch_bark_gross_ft3_ac), "numeric")
 
   # Outputs are metric ---------------------------------------------------------
   by_plot_check2 <- BiomassNSVB(data = nsvb_gi, input_units = "imperial", output_units = "metric", results = "by_plot")$dataframe
@@ -569,6 +640,10 @@ test_that("by_plot dataframes have expected column classes", {
   expect_equal(class(by_plot_check2$merch_top_c), "numeric")
   expect_equal(class(by_plot_check2$stump_total_c), "numeric")
   expect_equal(class(by_plot_check2$foliage_c), "numeric")
+  expect_equal(class(by_plot_check2$total_wood_gross_m3_ha), "numeric")
+  expect_equal(class(by_plot_check2$total_bark_gross_m3_ha), "numeric")
+  expect_equal(class(by_plot_check2$merch_wood_gross_m3_ha), "numeric")
+  expect_equal(class(by_plot_check2$merch_bark_gross_m3_ha), "numeric")
 
 })
 

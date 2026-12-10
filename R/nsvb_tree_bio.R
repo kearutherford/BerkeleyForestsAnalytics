@@ -20,6 +20,11 @@ NSVBCalcs <- function(data) {
   data$stump_total_bio <- as.double(NA)
   data$foliage_bio <- as.double(NA)
   data$carbon_frac <- as.double(NA)
+  # volume columns
+  data$total_wood_gross_vol <- as.double(NA) # Vtot_ib_Gross ## FIADB: VOLTSGRS
+  data$total_bark_gross_vol <- as.double(NA) # Vtot_bk_Gross ## FIADB: VOLTSGRS_BARK
+  data$merch_wood_gross_vol <- as.double(NA) # Vmer_ib_Gross ## FIADB: VOLCFGRS
+  data$merch_bark_gross_vol <- as.double(NA) # Vmer_bk_Gross ## FIADB: VOLCFGRS_BARK
 
   n <- nrow(data)
 
@@ -30,10 +35,12 @@ NSVBCalcs <- function(data) {
       # STEP 1: predict gross total stem wood volume
       Table_S1_Pull <- Table_Pull(Table_S1a, Table_S1b, data[i,])
       Vtot_ib_Gross <- EQ_set(Table_S1_Pull, data[i,])
+      data$total_wood_gross_vol[i] <- Vtot_ib_Gross
 
       # STEP 2: predict gross total stem bark volume
       Table_S2_Pull <- Table_Pull(Table_S2a, Table_S2b, data[i,])
       Vtot_bk_Gross <- EQ_set(Table_S2_Pull, data[i,])
+      data$total_bark_gross_vol[i] <- Vtot_bk_Gross
 
       # STEP 3: obtain gross total stem outside-bark volume
       Vtot_ob_Gross <- Vtot_ib_Gross + Vtot_bk_Gross
@@ -58,6 +65,9 @@ NSVBCalcs <- function(data) {
         Vmer_ib_Gross <- (R_m*Vtot_ib_Gross) - (R_1*Vtot_ib_Gross)
         Vmer_ob_Gross <- (R_m*Vtot_ob_Gross) - (R_1*Vtot_ob_Gross)
         Vmer_bk_Gross <- Vmer_ob_Gross - Vmer_ib_Gross
+
+        data$merch_wood_gross_vol[i] <- Vmer_ib_Gross
+        data$merch_bark_gross_vol[i] <- Vmer_bk_Gross
 
         Vstump_ob_Gross <- (R_1*Vtot_ob_Gross)
         Vstump_ib_Gross <- (R_1*Vtot_ib_Gross)

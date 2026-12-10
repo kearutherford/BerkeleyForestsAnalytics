@@ -1080,6 +1080,12 @@ CleanDF <- function(data, in_units, out_units) {
     data$stump_total_c <- data$stump_total_kg*data$carbon_frac
     data$foliage_c <- data$foliage_kg*0.5 # kept at 0.5, not as the species-specific carbon value
 
+    # volume columns
+    data$total_wood_gross_m3 <- data$total_wood_gross_vol*(0.3048^3)
+    data$total_bark_gross_m3 <- data$total_bark_gross_vol*(0.3048^3)
+    data$merch_wood_gross_m3 <- data$merch_wood_gross_vol*(0.3048^3)
+    data$merch_bark_gross_m3 <- data$merch_bark_gross_vol*(0.3048^3)
+
   } else if(out_units == "imperial") {
 
     data$dbh_in <- data$dbh
@@ -1112,6 +1118,12 @@ CleanDF <- function(data, in_units, out_units) {
     data$stump_total_c <- data$stump_total_tons*data$carbon_frac
     data$foliage_c <- data$foliage_tons*0.5 # kept at 0.5, not as the species-specific carbon value
 
+    # volume columns
+    data$total_wood_gross_ft3 <- data$total_wood_gross_vol
+    data$total_bark_gross_ft3 <- data$total_bark_gross_vol
+    data$merch_wood_gross_ft3 <- data$merch_wood_gross_vol
+    data$merch_bark_gross_ft3 <- data$merch_bark_gross_vol
+
   }
 
   # select final output columns
@@ -1120,7 +1132,9 @@ CleanDF <- function(data, in_units, out_units) {
                                    total_wood_bio, total_bark_bio, total_branch_bio, total_ag_bio,
                                    merch_wood_bio, merch_bark_bio, merch_total_bio, merch_top_bio,
                                    stump_wood_bio, stump_bark_bio, stump_total_bio,
-                                   foliage_bio, carbon_frac))
+                                   foliage_bio, carbon_frac,
+                                   total_wood_gross_vol, total_bark_gross_vol,
+                                   merch_wood_gross_vol, merch_bark_gross_vol))
 
   all_cols <- colnames(data)
 
@@ -1134,7 +1148,8 @@ CleanDF <- function(data, in_units, out_units) {
                      "stump_wood_kg", "stump_bark_kg", "stump_total_kg", "foliage_kg",
                      "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c",
                      "merch_wood_c", "merch_bark_c", "merch_total_c", "merch_top_c",
-                     "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio")
+                     "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio",
+                     "total_wood_gross_m3", "total_bark_gross_m3", "merch_wood_gross_m3", "merch_bark_gross_m3")
 
     } else {
 
@@ -1144,7 +1159,8 @@ CleanDF <- function(data, in_units, out_units) {
                      "stump_wood_kg", "stump_bark_kg", "stump_total_kg", "foliage_kg",
                      "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c",
                      "merch_wood_c", "merch_bark_c", "merch_total_c", "merch_top_c",
-                     "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio")
+                     "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio",
+                     "total_wood_gross_m3", "total_bark_gross_m3", "merch_wood_gross_m3", "merch_bark_gross_m3")
 
     }
 
@@ -1158,7 +1174,8 @@ CleanDF <- function(data, in_units, out_units) {
                      "stump_wood_tons", "stump_bark_tons", "stump_total_tons", "foliage_tons",
                      "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c",
                      "merch_wood_c", "merch_bark_c", "merch_total_c", "merch_top_c",
-                     "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio")
+                     "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio",
+                     "total_wood_gross_ft3", "total_bark_gross_ft3", "merch_wood_gross_ft3", "merch_bark_gross_ft3")
 
     } else {
 
@@ -1168,7 +1185,8 @@ CleanDF <- function(data, in_units, out_units) {
                      "stump_wood_tons", "stump_bark_tons", "stump_total_tons", "foliage_tons",
                      "total_wood_c", "total_bark_c", "total_branch_c", "total_ag_c",
                      "merch_wood_c", "merch_bark_c", "merch_total_c", "merch_top_c",
-                     "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio")
+                     "stump_wood_c", "stump_bark_c", "stump_total_c", "foliage_c", "calc_bio",
+                     "total_wood_gross_ft3", "total_bark_gross_ft3", "merch_wood_gross_ft3", "merch_bark_gross_ft3")
 
     }
 
@@ -1188,5 +1206,6 @@ globalVariables(c("CR", "DIVISION", "Decay.code", "DensProp", "JENKINS_SPGRPCD",
                   "fia", "foliage_bio", "ht1", "ht2", "k", "letter", "merch_bark_bio", "merch_top_bio",
                   "merch_total_bio", "merch_wood_bio", "path", "stump_bark_bio", "stump_total_bio",
                   "stump_wood_bio", "top", "total_ag_bio", "total_bark_bio", "total_branch_bio", "total_wood_bio",
-                  "type", "wood_prop", "STDORGCD", "site_plot"))
+                  "type", "wood_prop", "STDORGCD", "site_plot",
+                  "total_wood_gross_vol", "total_bark_gross_vol", "merch_wood_gross_vol", "merch_bark_gross_vol"))
 
