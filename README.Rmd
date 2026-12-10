@@ -205,12 +205,12 @@ Depends on the results setting:
 
 How to interpret column names of the output dataframe: 
 
-* **total_wood:** total inside-bark stem wood biomass (or carbon)
-* **total_bark:** total stem bark biomass (or carbon)
+* **total_wood:** total inside-bark stem wood biomass (or carbon or volume)
+* **total_bark:** total stem bark biomass (or carbon or volume)
 * **total_branch:** total branch biomass (or carbon)
 * **total_ag:** total above-ground biomass (or carbon), total_wood + total_bark + total_branch 
-* **merch_wood:** merchantable inside-bark stem wood biomass (or carbon)
-* **merch_bark:** merchantable stem bark biomass (or carbon)
+* **merch_wood:** merchantable inside-bark stem wood biomass (or carbon or volume)
+* **merch_bark:** merchantable stem bark biomass (or carbon or volume)
 * **merch_total:** merchantable outside-bark stem biomass (or carbon), merch_wood + merch_bark
 * **merch_top:** biomass (or carbon) in the top and branches of the tree (i.e., the sum of the branches and the non-merchantable top)
 * **stump_wood:** stump inside-bark stem wood biomass (or carbon)
@@ -221,9 +221,13 @@ How to interpret column names of the output dataframe:
 * **D:** dead 
 * **C:** carbon (will be in same units as biomass)
 * **kg:** kilograms 
+* **m3:** cubic meters
+* **ft3:** cubic feet
 * **Mg_ha:** megagrams per hectare 
+* **m3_ha:** cubic meters per hectare 
 * **tons:** US tons 
 * **t_ac:** US tons per acre 
+* **ft3_ac:** cubic feet per acre 
 
 ### Demonstrations <a name="nsvb-demo"></a>
 

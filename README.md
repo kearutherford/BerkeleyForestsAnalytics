@@ -341,13 +341,15 @@ Depends on the results setting:
 
 How to interpret column names of the output dataframe:
 
-- **total_wood:** total inside-bark stem wood biomass (or carbon)
-- **total_bark:** total stem bark biomass (or carbon)
+- **total_wood:** total inside-bark stem wood biomass (or carbon or
+  volume)
+- **total_bark:** total stem bark biomass (or carbon or volume)
 - **total_branch:** total branch biomass (or carbon)
 - **total_ag:** total above-ground biomass (or carbon), total_wood +
   total_bark + total_branch
-- **merch_wood:** merchantable inside-bark stem wood biomass (or carbon)
-- **merch_bark:** merchantable stem bark biomass (or carbon)
+- **merch_wood:** merchantable inside-bark stem wood biomass (or carbon
+  or volume)
+- **merch_bark:** merchantable stem bark biomass (or carbon or volume)
 - **merch_total:** merchantable outside-bark stem biomass (or carbon),
   merch_wood + merch_bark
 - **merch_top:** biomass (or carbon) in the top and branches of the tree
@@ -361,9 +363,13 @@ How to interpret column names of the output dataframe:
 - **D:** dead
 - **C:** carbon (will be in same units as biomass)
 - **kg:** kilograms
+- **m3:** cubic meters
+- **ft3:** cubic feet
 - **Mg_ha:** megagrams per hectare
+- **m3_ha:** cubic meters per hectare
 - **tons:** US tons
 - **t_ac:** US tons per acre
+- **ft3_ac:** cubic feet per acre
 
 ### Demonstrations <a name="nsvb-demo"></a>
 
@@ -424,7 +430,7 @@ nsvb_demo1 <- BiomassNSVB(data = nsvb_demo,
 nsvb_demo1$run_time
 ```
 
-    ## Time difference of 0.12 secs
+    ## Time difference of 0.15 secs
 
 ``` r
 head(nsvb_demo1$dataframe, 3)
@@ -454,10 +460,14 @@ head(nsvb_demo1$dataframe, 3)
     ## 1     410.92854   41.650781     9.868989    3.1122748    12.9812636         0
     ## 2      63.93441    3.178735     3.080338    0.3918739     3.4722121         0
     ## 3      10.29168    2.493733     0.878661    0.1076879     0.9863489         0
-    ##   calc_bio
-    ## 1        Y
-    ## 2        Y
-    ## 3        Y
+    ##   calc_bio total_wood_gross_m3 total_bark_gross_m3 merch_wood_gross_m3
+    ## 1        Y           1.6908548          0.32647664          1.63072285
+    ## 2        Y           0.3579491          0.08645217          0.32985458
+    ## 3        Y           0.0788698          0.01976633          0.05668427
+    ##   merch_bark_gross_m3
+    ## 1          0.31486613
+    ## 2          0.07966675
+    ## 3          0.01420620
 
 <br>
 
@@ -472,7 +482,7 @@ nsvb_demo2
 ```
 
     ## $run_time
-    ## Time difference of 0.07 secs
+    ## Time difference of 0.11 secs
     ## 
     ## $dataframe
     ##   site plot total_wood_Mg_ha total_bark_Mg_ha total_branch_Mg_ha total_ag_Mg_ha
@@ -490,11 +500,16 @@ nsvb_demo2
     ## 2     11.71685      3.44517        2.20310   17.36511      13.99835     2.69221
     ## 3     27.07615      4.26527        2.58098   33.92240      29.17330     2.63378
     ## 4      0.00000      0.00000        0.00000    0.00000       0.00000     0.00000
-    ##   stump_total_c foliage_c
-    ## 1       1.10521   0.67308
-    ## 2       0.67455   1.15582
-    ## 3       1.08099   1.57570
-    ## 4       0.00000   0.00000
+    ##   stump_total_c foliage_c total_wood_gross_m3_ha total_bark_gross_m3_ha
+    ## 1       1.10521   0.67308               133.5554               28.27036
+    ## 2       0.67455   1.15582                64.6686               14.53909
+    ## 3       1.08099   1.57570               128.2689               30.12410
+    ## 4       0.00000   0.00000                 0.0000                0.00000
+    ##   merch_wood_gross_m3_ha merch_bark_gross_m3_ha
+    ## 1              126.05342               26.39962
+    ## 2               59.44484               13.23936
+    ## 3              118.10421               27.40389
+    ## 4                0.00000                0.00000
 
 <br>
 
@@ -510,7 +525,7 @@ nsvb_demo3
 ```
 
     ## $run_time
-    ## Time difference of 0.07 secs
+    ## Time difference of 0.12 secs
     ## 
     ## $dataframe
     ##   site plot species total_wood_Mg_ha total_bark_Mg_ha total_branch_Mg_ha
@@ -540,15 +555,24 @@ nsvb_demo3
     ## 6       2.42493     25.68078      4.03602        2.36216   32.07896
     ## 7       0.00000      0.00000      0.00000        0.00000    0.00000
     ## 8       0.00000      0.00000      0.00000        0.00000    0.00000
-    ##   merch_total_c merch_top_c stump_total_c foliage_c
-    ## 1      21.06101     2.20723       0.69838   0.00000
-    ## 2      10.47990     1.37307       0.40683   0.67308
-    ## 3      13.99835     2.69221       0.67455   1.15582
-    ## 4       0.00000     0.00000       0.00000   0.00000
-    ## 5       0.76936     0.15145       0.08753   0.36324
-    ## 6      28.40394     2.48233       0.99346   1.21247
-    ## 7       0.00000     0.00000       0.00000   0.00000
-    ## 8       0.00000     0.00000       0.00000   0.00000
+    ##   merch_total_c merch_top_c stump_total_c foliage_c total_wood_gross_m3_ha
+    ## 1      21.06101     2.20723       0.69838   0.00000               88.48623
+    ## 2      10.47990     1.37307       0.40683   0.67308               45.06914
+    ## 3      13.99835     2.69221       0.67455   1.15582               64.66860
+    ## 4       0.00000     0.00000       0.00000   0.00000                0.00000
+    ## 5       0.76936     0.15145       0.08753   0.36324                8.03296
+    ## 6      28.40394     2.48233       0.99346   1.21247              120.23593
+    ## 7       0.00000     0.00000       0.00000   0.00000                0.00000
+    ## 8       0.00000     0.00000       0.00000   0.00000                0.00000
+    ##   total_bark_gross_m3_ha merch_wood_gross_m3_ha merch_bark_gross_m3_ha
+    ## 1               17.31215               84.37036               16.45362
+    ## 2               10.95821               41.68306                9.94601
+    ## 3               14.53909               59.44484               13.23936
+    ## 4                0.00000                0.00000                0.00000
+    ## 5                2.59505                4.03319                1.50551
+    ## 6               27.52906              114.07101               25.89838
+    ## 7                0.00000                0.00000                0.00000
+    ## 8                0.00000                0.00000                0.00000
 
 <br>
 
@@ -564,7 +588,7 @@ nsvb_demo4
 ```
 
     ## $run_time
-    ## Time difference of 0.07 secs
+    ## Time difference of 0.11 secs
     ## 
     ## $dataframe
     ##   site plot total_wood_L_Mg_ha total_wood_D_Mg_ha total_bark_L_Mg_ha
@@ -602,6 +626,21 @@ nsvb_demo4
     ## 2       2.53327       0.15894         0.50094         0.17361     1.15582
     ## 3       2.63378       0.00000         1.08099         0.00000     1.57570
     ## 4       0.00000       0.00000         0.00000         0.00000     0.00000
+    ##   total_wood_gross_L_m3_ha total_wood_gross_D_m3_ha total_bark_gross_L_m3_ha
+    ## 1                 45.06914                 88.48623                 10.95821
+    ## 2                 46.77114                 17.89746                 10.21648
+    ## 3                128.26890                  0.00000                 30.12410
+    ## 4                  0.00000                  0.00000                  0.00000
+    ##   total_bark_gross_D_m3_ha merch_wood_gross_L_m3_ha merch_wood_gross_D_m3_ha
+    ## 1                 17.31215                 41.68306                 84.37036
+    ## 2                  4.32261                 42.95211                 16.49273
+    ## 3                  0.00000                118.10421                  0.00000
+    ## 4                  0.00000                  0.00000                  0.00000
+    ##   merch_bark_gross_L_m3_ha merch_bark_gross_D_m3_ha
+    ## 1                  9.94601                 16.45362
+    ## 2                  9.25603                  3.98334
+    ## 3                 27.40389                  0.00000
+    ## 4                  0.00000                  0.00000
 
 <br>
 
@@ -617,7 +656,7 @@ nsvb_demo5
 ```
 
     ## $run_time
-    ## Time difference of 0.08 secs
+    ## Time difference of 0.13 secs
     ## 
     ## $dataframe
     ##   site plot species total_wood_L_Mg_ha total_wood_D_Mg_ha total_bark_L_Mg_ha
@@ -683,6 +722,33 @@ nsvb_demo5
     ## 6       2.48233       0.00000         0.99346         0.00000     1.21247
     ## 7       0.00000       0.00000         0.00000         0.00000     0.00000
     ## 8       0.00000       0.00000         0.00000         0.00000     0.00000
+    ##   total_wood_gross_L_m3_ha total_wood_gross_D_m3_ha total_bark_gross_L_m3_ha
+    ## 1                  0.00000                 88.48623                  0.00000
+    ## 2                 45.06914                  0.00000                 10.95821
+    ## 3                 46.77114                 17.89746                 10.21648
+    ## 4                  0.00000                  0.00000                  0.00000
+    ## 5                  8.03296                  0.00000                  2.59505
+    ## 6                120.23593                  0.00000                 27.52906
+    ## 7                  0.00000                  0.00000                  0.00000
+    ## 8                  0.00000                  0.00000                  0.00000
+    ##   total_bark_gross_D_m3_ha merch_wood_gross_L_m3_ha merch_wood_gross_D_m3_ha
+    ## 1                 17.31215                  0.00000                 84.37036
+    ## 2                  0.00000                 41.68306                  0.00000
+    ## 3                  4.32261                 42.95211                 16.49273
+    ## 4                  0.00000                  0.00000                  0.00000
+    ## 5                  0.00000                  4.03319                  0.00000
+    ## 6                  0.00000                114.07101                  0.00000
+    ## 7                  0.00000                  0.00000                  0.00000
+    ## 8                  0.00000                  0.00000                  0.00000
+    ##   merch_bark_gross_L_m3_ha merch_bark_gross_D_m3_ha
+    ## 1                  0.00000                 16.45362
+    ## 2                  9.94601                  0.00000
+    ## 3                  9.25603                  3.98334
+    ## 4                  0.00000                  0.00000
+    ## 5                  1.50551                  0.00000
+    ## 6                 25.89838                  0.00000
+    ## 7                  0.00000                  0.00000
+    ## 8                  0.00000                  0.00000
 
 [Back to table of contents](#toc)
 
